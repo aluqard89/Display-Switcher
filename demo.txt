@@ -1,0 +1,25 @@
+Output: 1 HDMI-A-1 00000000-0000-4000-8000-000000000002
+    enabled
+    connected
+    priority 2
+    HDMI
+    replication source: 2
+    Modes: 1:3840x2160@60.00! 2:4096x2160@119.88 3:4096x2160@100.00 10:3840x2160@119.88 11:3840x2160@100.00 12:3840x2160@59.94 13:3840x2160@50.00 17:2560x1440@120.00* 18:1920x1080@119.88 20:1920x1080@60.00 36:3840x2160@119.94
+    Custom modes:
+        0: 3840x2160@119.94
+    Geometry: 2560,0 2560x1440
+    Scale: 1
+    HDR: enabled
+    Wide Color Gamut: enabled
+Output: 2 DP-2 00000000-0000-4000-8000-000000000001
+    enabled
+    connected
+    priority 1
+    DisplayPort
+    replication source: 0
+    Modes: 37:2560x1440@59.95! 38:2560x1440@179.88* 39:2560x1440@165.00 40:2560x1440@143.91 41:2560x1440@120.00 42:1920x1080@119.88 43:1920x1080@60.00
+    Custom modes: None
+    Geometry: 0,0 2560x1440
+    Scale: 1
+    HDR: enabled
+    Wide Color Gamut: enabled
