@@ -6,7 +6,7 @@ A controller-friendly Linux display profile switcher for desktop and couch gamin
 
 ## Getting started
 
-**Public alpha download:** the GitHub release currently contains the application source. Run it from source with the steps below; a bundled AppImage will be made available separately after checking its third-party redistribution notices and build provenance.
+**Public alpha download:** [Display Switcher 0.5 Alpha — Releases](https://github.com/aluqard89/Display-Switcher/releases/tag/v0.5). Download the x86-64 AppImage to run the native Linux program. The separate AppImage source archive contains the application, third-party source archives, notices and packaging scripts; it is not required for normal use.
 
 1. If using a prebuilt AppImage, make it executable. Alternatively, run from source using the instructions below:
    ```bash
@@ -87,7 +87,7 @@ python main.py --windowed
 
 To run the source version from Steam, add the virtual environment's absolute `/.venv/bin/python` path (inside your extracted source directory) as a non-Steam game and use the absolute path to `main.py` in quotes followed by `--fullscreen` as its launch options. Do not force Proton.
 
-The build helper is `./build-appimage.sh /path/to/portable-python /path/to/appimagetool /path/to/runtime-x86_64`. It uses a portable Python 3.12 runtime, PySide6 Essentials, and an AppImage Type 2 runtime. The application's matching source and GPLv3 license are included. Before a public binary release, verify third-party redistribution obligations and publish complete corresponding source/build information. Wider hardware testing is recommended.
+The build helper is `./build-appimage.sh /path/to/portable-python /path/to/appimagetool /path/to/runtime-x86_64`. It uses a portable Python 3.12 runtime, PySide6 Essentials, and an AppImage Type 2 runtime. The application's matching source and GPLv3 license are included. For the public build use the pinned input hashes in [THIRD_PARTY.md](THIRD_PARTY.md) and the offline `build-public-appimage.sh` helper in the AppImage source archive. Wider hardware testing is recommended.
 
 48 automated tests cover mode selection, output switching, rollback, identity validation, profile validation, alternative display capabilities, refusal of missing/custom generated modes and diagnostics privacy. GUI paths have been exercised offscreen with simulated outputs. Versions 0.3 and 0.4 were reported working on the original user's real setup. Version 0.5 has also been reported working on the author's physical display setup; broader hardware and physical controller compatibility remain unverified.
 
@@ -96,9 +96,7 @@ The build helper is `./build-appimage.sh /path/to/portable-python /path/to/appim
 Display Switcher application code is licensed under **GNU General Public License, version 3 only** (SPDX: GPL-3.0-only). See [LICENSE](LICENSE). Third-party components retain their own licenses.
 
 ## Third-party licenses
-- Qt/PySide6 Essentials 6.8.3 / Shiboken6: LGPL-3.0/GPL, see the bundled LGPL/GPL license texts. Source: https://download.qt.io/archive/qt/6.8/6.8.3/single/ and https://code.qt.io/cgit/pyside/pyside-setup.git/ (tag v6.8.3). Licensing: https://doc.qt.io/qtforpython-6/faq/why.html#licensing.
-- Python 3.12.16: Python Software Foundation License, see licenses/Python-LICENSE.txt. Source: https://github.com/python/cpython/tree/v3.12.16.
-- AppImage Type 2 Runtime: MIT, https://github.com/AppImage/type2-runtime. Distributed as the original runtime.
-- The libraries are dynamically linked. Extract the AppImage with `--appimage-extract`, replace compatible Qt/PySide6 libraries and run `squashfs-root/AppRun` directly. Nothing in the application prevents modification or debugging of these libraries.
+
+See [THIRD_PARTY.md](THIRD_PARTY.md) for the corresponding sources, notices, build provenance and instructions for rebuilding or replacing libraries. Original license texts are included in the public package and AppImage source archive.
 
 KDE command implementation reference: https://github.com/KDE/libkscreen/blob/master/src/doctor/doctor.cpp

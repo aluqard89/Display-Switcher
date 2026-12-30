@@ -23,7 +23,11 @@ fi
 PYSIDE="$APPDIR/usr/lib/python3.12/site-packages/PySide6"
 rm -rf "$PYSIDE/Qt/qml" "$PYSIDE/Qt/translations" "$PYSIDE/include" "$PYSIDE/examples" "$PYSIDE/typesystems" "$PYSIDE/doc" "$PYSIDE/scripts"
 find "$PYSIDE" -maxdepth 1 -name '*.pyi' -delete
-cp main.py backend.py profiles.py diagnostics.py controller.py demo.txt icon.png README.md LICENSE "$APPDIR/usr/share/display-switcher/"
+cp main.py backend.py profiles.py diagnostics.py controller.py demo.txt icon.png README.md THIRD_PARTY.md LICENSE "$APPDIR/usr/share/display-switcher/"
+# These optional extensions are unused by Display Switcher and not distributed.
+rm -f "$APPDIR"/usr/lib/python3.12/lib-dynload/_dbm.*.so "$APPDIR"/usr/lib/python3.12/lib-dynload/_tkinter.*.so
+# Prevent build-time bytecode and environment-specific artifacts in the package.
+find "$APPDIR" -type d -name __pycache__ -prune -exec rm -rf {} +
 cp -r licenses docs "$APPDIR/usr/share/display-switcher/"
 cp icon.png "$APPDIR/displayswitcher.png"
 ln -s displayswitcher.png "$APPDIR/.DirIcon"
