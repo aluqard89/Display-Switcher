@@ -6,6 +6,8 @@ A controller-friendly Linux display profile switcher for desktop and couch gamin
 
 ## Getting started
 
+**Public alpha download:** the GitHub release currently contains the application source. Run it from source with the steps below; a bundled AppImage will be made available separately after checking its third-party redistribution notices and build provenance.
+
 1. If using a prebuilt AppImage, make it executable. Alternatively, run from source using the instructions below:
    ```bash
    chmod +x DisplaySwitcher-0.5-x86_64.AppImage
@@ -80,7 +82,10 @@ source .venv/bin/activate
 pip install PySide6-Essentials==6.8.3
 python main.py --demo
 python -m unittest -v
+python main.py --windowed
 ```
+
+To run the source version from Steam, add the virtual environment's absolute `/.venv/bin/python` path (inside your extracted source directory) as a non-Steam game and use the absolute path to `main.py` in quotes followed by `--fullscreen` as its launch options. Do not force Proton.
 
 The build helper is `./build-appimage.sh /path/to/portable-python /path/to/appimagetool /path/to/runtime-x86_64`. It uses a portable Python 3.12 runtime, PySide6 Essentials, and an AppImage Type 2 runtime. The application's matching source and GPLv3 license are included. Before a public binary release, verify third-party redistribution obligations and publish complete corresponding source/build information. Wider hardware testing is recommended.
 
